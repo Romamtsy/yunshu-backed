@@ -1,0 +1,169 @@
+{
+  "base_sys_param": [
+    {
+      "keyName": "rich",
+      "name": "rich_text_param",
+      "data": "<h3><strong>rich text</strong></h3><p>xxx</p><p>xxxxxxxxxx</p><p><br></p>",
+      "dataType": 1,
+      "remark": null
+    },
+    {
+      "keyName": "json",
+      "name": "json_param",
+      "data": "{\n  \"code\": 111233\n}",
+      "dataType": 0,
+      "remark": null
+    },
+    {
+      "keyName": "file",
+      "name": "file_param",
+      "data": "",
+      "dataType": 2,
+      "remark": null
+    },
+    {
+      "keyName": "text",
+      "name": "text_param",
+      "data": "test text",
+      "dataType": 0,
+      "remark": null
+    }
+  ],
+  "base_sys_conf": [
+    {
+      "cKey": "logKeep",
+      "cValue": "31"
+    },
+    {
+      "cKey": "recycleKeep",
+      "cValue": "31"
+    }
+  ],
+  "base_sys_department": [
+    {
+      "id": 1,
+      "name": "COOL",
+      "parentId": null,
+      "orderNum": 0
+    },
+    {
+      "id": 11,
+      "name": "dev",
+      "parentId": 12,
+      "orderNum": 2
+    },
+    {
+      "id": 12,
+      "name": "test",
+      "parentId": 1,
+      "orderNum": 1
+    },
+    {
+      "id": 13,
+      "name": "visitor",
+      "parentId": 1,
+      "orderNum": 3
+    }
+  ],
+  "base_sys_role": [
+    {
+      "id": 1,
+      "userId": "1",
+      "name": "admin",
+      "label": "admin",
+      "remark": "super administrator",
+      "relevance": 1,
+      "menuIdList": null,
+      "departmentIdList": null
+    }
+  ],
+  "base_sys_user": [
+    {
+      "id": 1,
+      "departmentId": 1,
+      "name": "super_admin",
+      "username": "admin",
+      "password": "e10adc3949ba59abbe56e057f20f883e",
+      "passwordV": 7,
+      "nickName": "admin",
+      "headImg": "https://cool-js.com/admin/headimg.jpg",
+      "phone": "18000000000",
+      "email": "team@cool-js.com",
+      "status": 1,
+      "remark": "super administrator",
+      "socketId": null
+    }
+  ],
+  "base_sys_user_role": [
+    {
+      "userId": 1,
+      "roleId": 1
+    }
+  ],
+  "task_info": [
+    {
+      "id": 1,
+      "name": "clear_logs",
+      "job_id": "1",
+      "repeat_count": null,
+      "every": 5000,
+      "status": 1,
+      "service": "baseSysLogServiceImpl.clear(false)",
+      "task_type": 0,
+      "type": null,
+      "data": null,
+      "remark": null,
+      "cron": "0 0 1 * * ?",
+      "start_date": null,
+      "end_date": null
+    },
+    {
+      "id": 13513801,
+      "name": "chuan_chuan_material_daily_sequential_sync",
+      "job_id": "13513801",
+      "repeat_count": null,
+      "every": null,
+      "status": 1,
+      "service": "chuanChuanHighQualityMaterialServiceImpl.syncDailyHighQualityThenFirstPublish()",
+      "task_type": 0,
+      "type": 0,
+      "data": null,
+      "remark": "Run daily at 09:20, sync high quality material first, then sync first publish material after high quality finishes.",
+      "cron": "0 20 9 * * ?",
+      "start_date": null,
+      "end_date": null
+    },
+    {
+      "id": 13513802,
+      "name": "chuan_chuan_first_publish_material_daily_sync",
+      "job_id": "13513802",
+      "repeat_count": null,
+      "every": null,
+      "status": 0,
+      "service": "chuanChuanFirstPublishMaterialServiceImpl.syncData()",
+      "task_type": 0,
+      "type": 0,
+      "data": null,
+      "remark": "Disabled. First publish material is now synced by chuan_chuan_material_daily_sequential_sync after high quality material finishes.",
+      "cron": "0 40 6 * * ?",
+      "start_date": null,
+      "end_date": null
+    },
+    {
+      "id": 13513803,
+      "name": "ark_cost_t1_daily_sync",
+      "job_id": "13513803",
+      "repeat_count": null,
+      "every": null,
+      "status": 1,
+      "service": "accountSyncJob.run()",
+      "task_type": 0,
+      "type": 0,
+      "data": null,
+      "remark": "Run daily at 02:30, sync TikTok Ark cost detail first, then refresh daily base data.",
+      "cron": "0 30 2 * * ?",
+      "start_date": null,
+      "end_date": null
+    }
+  ]
+}
